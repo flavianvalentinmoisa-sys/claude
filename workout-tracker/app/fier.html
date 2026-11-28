@@ -1,0 +1,726 @@
+<title>Fier</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+/* VOICE everyday: a training log used between sets, phone in one hand
+   IDEA the gym whiteboard and a loaded barbell
+   PICTURE the bar drawn with the plates to load per side, live with the weight
+   COLOUR steel ground, graphite ink, plate blue for action; plate colours only on the bar
+   TYPE Archivo condensed 800 for the numbers, Archivo for everything else
+   LAYOUT phone: content above a fixed entry panel in the thumb zone; laptop: sidebar + two columns */
+:root{color-scheme:light dark;--bg:light-dark(#E3E6E8,#1B1F22);--surf:light-dark(#F7F8F9,#252A2E);--ink:light-dark(#1C2125,#E6E9EB);--muted:light-dark(#5B656D,#9AA4AC);--blue:light-dark(#0B4FA8,#5B9BFF);--onblue:light-dark(#FFFFFF,#0E1A2B);--red:light-dark(#B42323,#FF7B7B);--line:light-dark(#CDD2D6,#3A4146);--edge:light-dark(#AEB6BC,#4F585F);--steel:light-dark(#9AA3A9,#6E777E);--chip:light-dark(#D3D8DB,#30363B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.5 'Archivo',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.app{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.main{padding:20px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px));max-width:1120px;width:100%}
+h1{font-size:30px;line-height:1.12;margin:0;font-weight:700;letter-spacing:-.015em}
+h2{font-size:20px;margin:0;font-weight:600;line-height:1.25}
+.sub{color:var(--muted);font-size:15px;margin:4px 0 0}
+.stack{display:flex;flex-direction:column;gap:28px}
+.sec{display:flex;flex-direction:column;gap:8px}
+.hrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--muted)}
+.card{background:var(--surf);border-radius:8px;padding:16px}
+.row{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 8px 8px 16px;background:var(--surf);border-radius:8px}
+.row .grow{flex:1;display:flex;flex-direction:column;gap:2px;background:none;border:0;text-align:left;padding:4px 0;border-radius:6px}
+.t{font-size:17px;font-weight:600}
+.m{font-size:14px;color:var(--muted)}
+.btn{height:48px;padding:0 18px;border-radius:14px;border:1.5px solid var(--blue);background:transparent;color:var(--blue);font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none}
+.btn.pri{background:var(--blue);color:var(--onblue)}
+.btn.xl{height:64px;font-size:20px;width:100%}
+.btn.quiet{border-color:transparent;padding:0 10px}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn.wide{width:100%}
+.btn.sm{height:44px;padding:0 14px;font-size:15px;border-radius:12px}
+.li{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;border:0;border-top:1px solid var(--line);align-items:center;width:100%;background:none;text-align:left}
+.li .r{text-align:right;white-space:pre-line}
+.weeks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.wk{height:28px;border-radius:4px;border:1.5px solid var(--ink)}
+.wk.full{background:var(--ink)}
+.wk.half{background:linear-gradient(to top,var(--ink) 50%,transparent 50%)}
+.wk.now{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 7px)}
+.wkl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.note{background:var(--ink);color:var(--bg);font-size:14px;padding:10px 14px;border-radius:8px;margin:0}
+.live{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-radius:8px;background:var(--surf);border:2px solid var(--blue)}
+.live .grow{flex:1}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--surf);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);z-index:5}
+.brand{display:none}
+.tab{height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--muted);background:none;border:0;font-weight:500}
+.tab[aria-current=page]{color:var(--blue);font-weight:700}
+.wohead{display:flex;align-items:center;gap:8px;margin:-8px 0 4px}
+.wohead .grow{flex:1;display:flex;flex-direction:column}
+.ib{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;border-radius:8px;color:var(--ink);flex-shrink:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none;margin:0 -4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--edge);background:transparent;white-space:nowrap;font-size:14px;font-weight:600;flex-shrink:0}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.add{border-style:dashed;color:var(--blue);border-color:var(--blue)}
+.sets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.set{width:100%;min-height:52px;display:flex;align-items:center;gap:14px;padding:0 14px 0 16px;border:0;border-radius:8px;background:var(--surf);text-align:left}
+.set .n{width:22px;color:var(--muted);font-size:14px}
+.set .v{flex:1;font-size:18px;font-weight:600}
+.tag{font-size:13px;color:var(--muted);border:1px solid var(--edge);border-radius:999px;padding:1px 8px}
+.bar{position:relative;height:112px}
+.bar .shaft{position:absolute;left:0;width:26%;top:51px;height:10px;border-radius:4px 0 0 4px;background:var(--steel)}
+.bar .sleeve{position:absolute;left:26%;right:0;top:47px;height:18px;border-radius:0 4px 4px 0;background:var(--steel)}
+.bar .collar{position:absolute;left:26%;top:36px;width:10px;height:40px;border-radius:2px;background:var(--muted)}
+.bar .pl{position:absolute;left:calc(26% + 12px);top:0;bottom:0;display:flex;align-items:center;gap:2px}
+.bar .p{border:1px solid rgba(28,33,37,.55);border-radius:3px}
+.cap{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.cap b{color:var(--ink);font-weight:600}
+.panel{position:fixed;left:0;right:0;bottom:0;background:var(--surf);border-radius:20px 20px 0 0;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:0 -6px 24px rgba(20,24,28,.14);z-index:6;display:flex;flex-direction:column;gap:12px}
+.ent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.lr{display:flex;align-items:center;justify-content:space-between;gap:8px;height:36px}
+.lr label{font-size:14px;color:var(--muted);font-weight:500}
+.bigin{width:100%;border:0;background:transparent;font-stretch:62%;font-weight:800;font-size:64px;line-height:1;height:66px;padding:0;font-variant-numeric:tabular-nums;border-bottom:2px solid transparent;border-radius:0}
+.bigin:focus{outline:none;border-bottom-color:var(--blue)}
+.pill{height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--edge);background:transparent;font-weight:700;font-size:14px}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.step{height:56px;border-radius:14px;border:1.5px solid var(--edge);background:var(--bg);font-size:28px;font-weight:500}
+.step:active{transform:scale(.97)}
+.exnav{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.in-wo .app{padding-bottom:calc(370px + env(safe-area-inset-bottom,0px))}
+.in-wo nav.tabs{display:none}
+.empty{padding:20px;border:1.5px dashed var(--edge);border-radius:8px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.empty p{margin:0;color:var(--muted)}
+.scrim{position:fixed;inset:0;background:rgba(10,12,14,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surf);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.inp{height:48px;padding:0 12px;border:1.5px solid var(--edge);border-radius:8px;background:var(--bg);font-size:16px;width:100%}
+.lab{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted);font-weight:500}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
+.chk input{width:22px;height:22px;accent-color:var(--blue)}
+.plist{display:flex;flex-direction:column}
+.pit{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:6px 4px;border:0;border-top:1px solid var(--line);background:none;text-align:left;width:100%}
+.err{color:var(--red);font-size:14px;margin:0}
+.ord{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;background:var(--surf);border-radius:8px;min-height:56px}
+.ord .n{width:22px;color:var(--muted);font-size:14px}
+.ord .t{flex:1;font-size:16px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg button{height:56px;border-radius:12px;border:1.5px solid var(--edge);background:var(--bg);font-weight:700;font-size:18px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fig{position:relative;height:280px;margin-top:4px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{paint-order:stroke;stroke:var(--surf);stroke-width:4px;font-family:'Archivo',system-ui,sans-serif}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;text-align:left;border-top:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;font-size:14px;color:var(--muted);border-top:0}
+.r{text-align:right}
+select.inp{appearance:auto}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:30;max-width:480px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:8px;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 16px;font-size:15px;animation:up .18s ease-out}
+.in-wo #toast{bottom:calc(380px + env(safe-area-inset-bottom,0px))}
+#toast button{color:var(--bg);background:transparent;border:1.5px solid currentColor;height:40px;border-radius:8px;padding:0 12px;font-weight:700;flex-shrink:0}
+@keyframes up{from{transform:translateY(8px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:960px){
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);padding-bottom:0}
+.in-wo .app{padding-bottom:0}
+nav.tabs,.in-wo nav.tabs{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;padding:24px 12px;border-top:0;border-right:1px solid var(--line);background:transparent;align-self:start}
+.brand{display:block;font-size:30px;font-weight:800;font-stretch:62%;padding:0 12px 18px}
+.tab{flex-direction:row;justify-content:flex-start;height:44px;padding:0 12px;border-radius:8px;font-size:16px;gap:12px;color:var(--ink)}
+.tab[aria-current=page]{background:var(--chip);color:var(--ink)}
+.main{padding:32px 40px 48px}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.wogrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+.panel{position:sticky;top:24px;border-radius:8px;box-shadow:none;padding:20px;border:1px solid var(--line)}
+#toast,.in-wo #toast{bottom:24px}
+.scrim{align-items:center}
+.sheet{border-radius:12px;max-height:86vh}
+}
+</style>
+
+<div class="app" id="app"></div>
+<div id="sheet-root"></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const clone = o => JSON.parse(JSON.stringify(o));
+const LB = 0.45359237;
+const toKg = (w, u) => u === 'lb' ? w * LB : w;
+const fromKg = (kg, u) => u === 'lb' ? kg / LB : kg;
+const fmt = n => String(Math.round(n * 100) / 100).replace('.', ',');
+const r05 = n => Math.round(n * 2) / 2;
+const pnum = s => parseFloat(String(s).replace(',', '.'));
+const plural = (n, one, many) => n === 1 ? `1 ${one}` : `${n}${(n % 100 >= 20 || (n > 0 && n % 100 === 0)) ? ' de ' : ' '}${many}`;
+const DAY = 86400000;
+
+const GROUPS = { piept: 'Piept', spate: 'Spate', umeri: 'Umeri', brate: 'Brațe', picioare: 'Picioare', abdomen: 'Abdomen', altele: 'Altele' };
+const EQ = { bara: 'Bară', gantere: 'Gantere', aparat: 'Aparat', cablu: 'Cablu', corp: 'Greutatea corpului', altele: 'Altele' };
+const CAT = [
+  ['piept','bara','Împins la piept cu bara'],['piept','bara','Împins înclinat cu bara'],['piept','gantere','Împins cu gantere'],['piept','gantere','Împins înclinat cu gantere'],['piept','gantere','Fluturări cu gantere'],['piept','cablu','Fluturări la cablu'],['piept','aparat','Împins la aparat'],['piept','corp','Flotări'],['piept','corp','Flotări la paralele'],
+  ['spate','bara','Îndreptări'],['spate','corp','Tracțiuni'],['spate','bara','Ramat cu bara'],['spate','gantere','Ramat cu gantera'],['spate','cablu','Ramat la cablu'],['spate','cablu','Helcometru'],['spate','cablu','Pullover la cablu'],
+  ['umeri','bara','Presă militară'],['umeri','gantere','Presă cu gantere'],['umeri','gantere','Ridicări laterale'],['umeri','gantere','Fluturări inverse'],['umeri','cablu','Face pull'],
+  ['brate','bara','Flexii cu bara'],['brate','gantere','Flexii cu gantere'],['brate','gantere','Flexii ciocan'],['brate','cablu','Extensii triceps la cablu'],['brate','gantere','Extensii triceps deasupra capului'],['brate','bara','Împins cu priză îngustă'],
+  ['picioare','bara','Genuflexiuni'],['picioare','bara','Genuflexiuni frontale'],['picioare','bara','Îndreptări românești'],['picioare','aparat','Presă picioare'],['picioare','gantere','Fandări cu gantere'],['picioare','gantere','Genuflexiuni bulgărești'],['picioare','aparat','Extensii picioare'],['picioare','aparat','Flexii picioare'],['picioare','bara','Hip thrust'],['picioare','aparat','Ridicări pe vârfuri'],
+  ['abdomen','cablu','Abdomene la cablu'],['abdomen','corp','Ridicări de picioare la bară'],['abdomen','corp','Roller abdominal']
+].map(([g, e, n]) => ({ id: 'c-' + slug(n), name: n, group: g, eq: e }));
+const SAMPLE = [
+  ['Împins', ['Împins la piept cu bara', 'Împins înclinat cu gantere', 'Presă militară', 'Flotări la paralele', 'Extensii triceps la cablu']],
+  ['Tras', ['Îndreptări', 'Tracțiuni', 'Ramat cu bara', 'Ramat la cablu', 'Flexii cu bara']],
+  ['Picioare', ['Genuflexiuni', 'Îndreptări românești', 'Presă picioare', 'Fandări cu gantere', 'Ridicări pe vârfuri']]
+];
+const NAV = [
+  ['acasa', 'Acasă', 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z'],
+  ['istoric', 'Istoric', 'M12 7v5l3 2M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9z'],
+  ['rutine', 'Rutine', 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'],
+  ['progres', 'Progres', 'M3 3v18h18M7 15l4-4 3 3 5-6'],
+  ['setari', 'Setări', 'M4 6h9m4 0h3M15 4v4M4 12h3m4 0h9M9 10v4M4 18h11m4 0h1M17 16v4']
+];
+const DEF = { unit: 'kg', goal: 3 };
+
+const S = {
+  mode: 'loading', profile: { ...DEF }, routines: [], workouts: [], exercises: [],
+  view: 'acasa', detail: null, rdraft: null, cur: 0, entry: null, entryFor: null,
+  sheet: null, confirm: null, pex: null, range: '3m', dirty: false, histN: 30
+};
+let refs = null;
+const app = $('#app'), sheetRoot = $('#sheet-root'), toastEl = $('#toast');
+
+/* ---------- data ---------- */
+const exMap = () => { const m = new Map(CAT.map(e => [e.id, e])); for (const e of S.exercises) m.set(e.id, e); return m; };
+const exById = id => exMap().get(id);
+const exName = id => exById(id)?.name || 'Exercițiu șters';
+const active = () => S.workouts.find(w => !w.finishedAt);
+const nSets = w => w.items.reduce((a, it) => a + it.sets.length, 0);
+const done = () => S.workouts.filter(w => nSets(w) > 0);
+const sortAll = () => { S.workouts.sort((a, b) => b.startedAt - a.startedAt); S.routines.sort((a, b) => a.createdAt - b.createdAt); };
+
+function saveLocal() { try { localStorage.setItem('fier-v1', JSON.stringify({ profile: S.profile, routines: S.routines, workouts: S.workouts, exercises: S.exercises })); } catch (e) {} }
+function loadLocal() { try { const d = JSON.parse(localStorage.getItem('fier-v1') || 'null'); if (d) Object.assign(S, { profile: { ...DEF, ...d.profile }, routines: d.routines || [], workouts: d.workouts || [], exercises: d.exercises || [] }); } catch (e) {} sortAll(); }
+function failed(e) {
+  const c = e && e.code;
+  toast(c === 'quota_exceeded' ? 'Spațiul de stocare e plin. Șterge antrenamente vechi ca să poți salva altele.' : 'Nu s-a putut salva. Verifică conexiunea și încearcă din nou.');
+}
+const store = {
+  put(kind, obj) {
+    const arr = S[kind]; const i = arr.findIndex(x => x.id === obj.id);
+    if (i >= 0) arr[i] = obj; else arr.push(obj);
+    sortAll(); render();
+    if (refs) refs[kind].doc(obj.id).set(clone(obj)).catch(failed); else saveLocal();
+  },
+  del(kind, id) {
+    S[kind] = S[kind].filter(x => x.id !== id); render();
+    if (refs) refs[kind].doc(id).delete().catch(failed); else saveLocal();
+  },
+  profile(patch) {
+    Object.assign(S.profile, patch); render();
+    if (refs) refs.profile.set(clone(S.profile)).catch(failed); else saveLocal();
+  }
+};
+
+/* ---------- dates & numbers ---------- */
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+const startOfDay = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+function rel(t) {
+  const diff = Math.round((startOfDay(Date.now()) - startOfDay(t)) / DAY);
+  if (diff === 0) return 'azi';
+  if (diff === 1) return 'ieri';
+  if (diff < 7) return new Date(t).toLocaleDateString('ro-RO', { weekday: 'long' });
+  return new Date(t).toLocaleDateString('ro-RO', { day: 'numeric', month: 'long' });
+}
+const longDate = t => { const s = new Date(t).toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long' }); return s.charAt(0).toUpperCase() + s.slice(1); };
+function clock(ms) { const s = Math.max(0, Math.floor(ms / 1000)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); }
+const mins = w => Math.max(1, Math.round(((w.finishedAt || Date.now()) - w.startedAt) / 60000));
+function volume(w) { let kg = 0; for (const it of w.items) for (const s of it.sets) if (!s.warmup) kg += s.reps * toKg(s.weight, s.unit); return Math.round(fromKg(kg, S.profile.unit)).toLocaleString('ro-RO') + ' ' + S.profile.unit; }
+
+function weekStart(t) { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); }
+function weeks() {
+  const goal = S.profile.goal || 3, now = weekStart(Date.now()), counts = new Map();
+  for (const w of done()) { const k = weekStart(w.startedAt); counts.set(k, (counts.get(k) || 0) + 1); }
+  const list = [];
+  for (let i = 11; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - 7 * i); const k = d.getTime(); list.push({ k, n: counts.get(k) || 0, cur: i === 0 }); }
+  let streak = 0; const d = new Date(now); d.setDate(d.getDate() - 7);
+  while ((counts.get(d.getTime()) || 0) >= goal) { streak++; d.setDate(d.getDate() - 7); }
+  const curN = counts.get(now) || 0; if (curN >= goal) streak++;
+  return { list, streak, curN, goal };
+}
+
+function lastTime(exId, excludeId) {
+  for (const w of S.workouts) {
+    if (w.id === excludeId) continue;
+    const it = w.items.find(i => i.exId === exId && i.sets.length); if (!it) continue;
+    const ws = it.sets.filter(s => !s.warmup), arr = ws.length ? ws : it.sets, f = arr[0];
+    const same = arr.every(s => s.reps === f.reps && s.weight === f.weight && s.unit === f.unit);
+    const txt = same ? `${arr.length} × ${f.reps} cu ${fmt(f.weight)} ${f.unit}` : arr.map(s => `${s.reps}×${fmt(s.weight)}`).join(', ') + ' ' + f.unit;
+    return { txt, when: rel(w.startedAt), first: f };
+  }
+  return null;
+}
+function prefill(w, i) {
+  const it = w.items[i], ex = exById(it.exId);
+  if (it.sets.length) { const s = it.sets[it.sets.length - 1]; return { reps: s.reps, weight: s.weight, unit: s.unit, warmup: false }; }
+  const lt = lastTime(it.exId, w.id);
+  if (lt) return { reps: lt.first.reps, weight: lt.first.weight, unit: lt.first.unit, warmup: false };
+  const u = S.profile.unit, eq = ex?.eq;
+  const base = { bara: [20, 45], gantere: [10, 20], aparat: [20, 45], cablu: [10, 20] }[eq] || [0, 0];
+  return { reps: 8, weight: u === 'kg' ? base[0] : base[1], unit: u, warmup: false };
+}
+function series(exId) {
+  const u = S.profile.unit, days = new Map();
+  for (const w of S.workouts) for (const it of w.items) if (it.exId === exId) for (const s of it.sets) {
+    if (s.warmup) continue;
+    const kg = toKg(s.weight, s.unit), t = s.at || w.startedAt, k = dayKey(t), c = days.get(k);
+    if (!c || kg > c.kg + 1e-9 || (Math.abs(kg - c.kg) < 1e-9 && s.reps > c.reps)) days.set(k, { kg, reps: s.reps, t, w: s.weight, u: s.unit });
+  }
+  return [...days.values()].sort((a, b) => a.t - b.t).map(p => ({ ...p, v: fromKg(p.kg, u) }));
+}
+function usedExercises() {
+  const seen = new Map();
+  for (const w of S.workouts) for (const it of w.items) if (it.sets.length && !seen.has(it.exId)) seen.set(it.exId, w.startedAt);
+  return [...seen.keys()].filter(id => exById(id));
+}
+
+/* ---------- plates ---------- */
+function platesHtml(weight, unit) {
+  const kg = unit === 'kg', bar = kg ? 20 : 45;
+  const list = kg ? [25, 20, 15, 10, 5, 2.5, 1.25] : [45, 35, 25, 10, 5, 2.5];
+  const col = kg ? { 25: '#C42B2B', 20: '#0B4FA8', 15: '#E8B10E', 10: '#2E8B47', 5: '#F2F2F2', 2.5: '#3A3F44', 1.25: '#3A3F44' } : { 45: '#0B4FA8', 35: '#E8B10E', 25: '#2E8B47', 10: '#F2F2F2', 5: '#3A3F44', 2.5: '#3A3F44' };
+  const dim = d => kg ? (d >= 10 ? [104, { 25: 18, 20: 16, 15: 14, 10: 12 }[d]] : d === 5 ? [72, 10] : d === 2.5 ? [56, 8] : [46, 6]) : (d >= 25 ? [104, { 45: 18, 35: 15, 25: 13 }[d]] : d === 10 ? [72, 10] : d === 5 ? [56, 8] : [46, 6]);
+  let rest = Math.max(0, (weight - bar) / 2); const ps = [];
+  for (const d of list) while (rest + 1e-9 >= d) { ps.push(d); rest -= d; }
+  const label = weight < bar ? `sub greutatea barei` : ps.length ? ps.map(fmt).join(' + ') + ' ' + unit : 'doar bara';
+  const miss = rest > 0.01 && weight >= bar ? ` Lipsesc ${fmt(rest * 2)} ${unit} ca să fie exact.` : '';
+  return `<div class="bar" role="img" aria-label="Bara încărcată: ${esc(label)} pe fiecare parte"><div class="shaft"></div><div class="sleeve"></div><div class="collar"></div><div class="pl">${ps.map(d => { const [h, w] = dim(d); return `<div class="p" style="width:${w}px;height:${h}px;background:${col[d]}"></div>`; }).join('')}</div></div>
+  <div class="cap num"><span>Pe fiecare parte: <b>${esc(label)}</b>${miss}</span><span>Bară de ${bar} ${unit}</span></div>`;
+}
+
+/* ---------- views ---------- */
+function navHtml() {
+  return `<nav class="tabs" aria-label="Navigare principală"><span class="brand">Fier</span>${NAV.map(([v, l, p]) => `<button type="button" class="tab" data-act="go" data-v="${v}" ${S.view === v ? 'aria-current="page"' : ''}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"></path></svg>${l}</button>`).join('')}</nav>`;
+}
+function liveHtml() {
+  const w = active(); if (!w || S.view === 'antrenament') return '';
+  return `<div class="live"><div class="grow"><div class="t">Antrenament în curs: ${esc(w.name)}</div><div class="m num"><span data-since="${w.startedAt}">${clock(Date.now() - w.startedAt)}</span>, ${plural(nSets(w), 'set', 'seturi')}</div></div><button type="button" class="btn pri sm" data-act="go" data-v="antrenament">Continuă</button></div>`;
+}
+function modeNote() {
+  if (S.mode === 'loading') return `<p class="hint">Se încarcă datele tale…</p>`;
+  if (S.mode === 'memory') return `<p class="note">Salvarea în contul tău nu e disponibilă aici, așa că datele rămân doar în acest browser.</p>`;
+  return '';
+}
+function weeksHtml() {
+  const W = weeks();
+  const title = W.streak ? `Seria ta: ${plural(W.streak, 'săptămână', 'săptămâni')}` : 'Începe o serie';
+  const lab = W.list.map(x => `${new Date(x.k).toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' })}: ${x.n} din ${W.goal}`).join('; ');
+  return `<section class="sec" aria-labelledby="h-serie"><div class="hrow"><h2 id="h-serie">${title}</h2><span class="hint num">${W.curN} din ${W.goal} săptămâna asta</span></div>
+  <div class="weeks" role="img" aria-label="Ultimele 12 săptămâni. ${esc(lab)}">${W.list.map(x => `<div class="wk ${x.n >= W.goal ? 'full' : x.n > 0 ? 'half' : x.cur ? 'now' : ''}"></div>`).join('')}</div>
+  <div class="wkl"><span>acum 12 săptămâni</span><span>săptămâna asta</span></div>
+  ${W.streak ? '' : `<p class="hint" style="margin:0">O săptămână e bifată când faci ${plural(W.goal, 'antrenament', 'antrenamente')}. Obiectivul îl schimbi din Setări.</p>`}</section>`;
+}
+function routineRows(compact) {
+  if (!S.routines.length) return `<div class="empty"><p>Încă nu ai rutine. Creează una, de exemplu Împins, Tras sau Picioare.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn pri sm" data-act="sample">Adaugă Împins, Tras și Picioare</button><button type="button" class="btn sm" data-act="newR">Creează rutină</button></div></div>`;
+  return S.routines.map(r => {
+    const last = S.workouts.find(w => w.routineId === r.id && nSets(w));
+    const meta = plural(r.ex.length, 'exercițiu', 'exerciții') + (last ? `, ultima dată ${rel(last.startedAt)}` : '');
+    return `<div class="row"><button type="button" class="grow" data-act="${compact ? 'start' : 'editR'}" data-id="${esc(r.id)}" aria-label="${compact ? 'Pornește' : 'Editează'} rutina ${esc(r.name)}"><span class="t">${esc(r.name)}</span><span class="m">${meta}</span></button><button type="button" class="btn pri sm" data-act="start" data-id="${esc(r.id)}" aria-label="Pornește rutina ${esc(r.name)}">Pornește</button></div>`;
+  }).join('');
+}
+function recentRows(list) {
+  if (!list.length) return `<p class="hint" style="margin:0">Antrenamentele terminate apar aici.</p>`;
+  return list.map(w => `<button type="button" class="li" data-act="detail" data-id="${esc(w.id)}"><span style="display:flex;flex-direction:column;gap:2px"><span class="t" style="font-size:16px">${esc(w.name)}</span><span class="m">${longDate(w.startedAt)}</span></span><span class="m r num">${plural(nSets(w), 'set', 'seturi')}\n${mins(w)} min, ${volume(w)}</span></button>`).join('');
+}
+function viewHome() {
+  const h = new Date().getHours();
+  const hi = h < 11 ? 'Bună dimineața' : h < 18 ? 'Bună ziua' : 'Bună seara';
+  const last = done().find(w => w.finishedAt);
+  const a = active();
+  return `<div class="stack">${modeNote()}
+  <header><h1>${hi}</h1><p class="sub">${longDate(Date.now())}.${last ? ` Ultimul antrenament: ${rel(last.startedAt)}, ${esc(last.name)}.` : ''}</p></header>
+  ${a ? liveHtml() : `<button type="button" class="btn pri xl" data-act="free">Pornește antrenament liber</button>`}
+  <div class="cols"><div class="stack">${weeksHtml()}
+  <section class="sec" aria-labelledby="h-rec"><div class="hrow"><h2 id="h-rec">Antrenamente recente</h2>${done().length > 3 ? `<button type="button" class="btn quiet sm" data-act="go" data-v="istoric">Tot istoricul</button>` : ''}</div><div>${recentRows(done().filter(w => w.finishedAt).slice(0, 3))}</div></section></div>
+  <section class="sec" aria-labelledby="h-rut"><h2 id="h-rut">Rutine</h2>${routineRows(true)}</section></div></div>`;
+}
+function viewWorkout() {
+  const w = active();
+  if (!w) { S.view = 'acasa'; return viewHome(); }
+  if (S.cur >= w.items.length) S.cur = Math.max(0, w.items.length - 1);
+  const it = w.items[S.cur];
+  const conf = S.confirm === 'finish';
+  const head = `<div class="wohead"><button type="button" class="ib" data-act="go" data-v="acasa" aria-label="Înapoi la Acasă; antrenamentul rămâne pornit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+  <div class="grow"><span style="font-size:18px;font-weight:700">${esc(w.name)}</span><span class="m num"><span data-since="${w.startedAt}">${clock(Date.now() - w.startedAt)}</span> de la început</span></div>
+  <button type="button" class="btn ${conf ? 'pri' : 'quiet'} sm" data-act="finish">${conf ? 'Confirmă' : 'Termină'}</button></div>`;
+  const chips = `<div class="chips" role="group" aria-label="Exercițiile din antrenament">${w.items.map((x, i) => `<button type="button" class="chip" data-act="selEx" data-i="${i}" aria-pressed="${i === S.cur}">${i + 1}. ${esc(exName(x.exId))}${x.sets.length ? ` (${x.sets.length})` : ''}</button>`).join('')}<button type="button" class="chip add" data-act="pick" data-mode="workout">+ Adaugă exercițiu</button></div>`;
+  if (!it) return `<div class="stack">${head}<div class="empty"><p>Alege primul exercițiu ca să notezi seturi.</p><button type="button" class="btn pri" data-act="pick" data-mode="workout">Alege exercițiul</button></div></div>`;
+  const ex = exById(it.exId), lt = lastTime(it.exId, w.id);
+  const key = w.id + ':' + S.cur + ':' + it.exId;
+  if (S.entryFor !== key) { S.entry = prefill(w, S.cur); S.entryFor = key; }
+  const e = S.entry;
+  const sets = it.sets.length ? `<ol class="sets">${it.sets.map((s, j) => `<li><button type="button" class="set" data-act="editSet" data-w="${esc(w.id)}" data-i="${S.cur}" data-s="${esc(s.id)}" aria-label="Editează setul ${j + 1}"><span class="n num">${j + 1}</span><span class="v num">${s.reps} × ${fmt(s.weight)} ${s.unit}</span>${s.warmup ? '<span class="tag">încălzire</span>' : ''}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color:var(--muted)"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button></li>`).join('')}</ol>` : `<p class="hint" style="margin:0">Niciun set încă. Valorile de jos sunt precompletate; atinge „Salvează setul”.</p>`;
+  const n = w.items.length;
+  const panel = `<section class="panel" aria-label="Setul următor">
+   <div class="ent">
+    <div class="fld"><div class="lr"><label for="in-reps">Repetări</label><button type="button" class="pill" id="b-warm" data-act="warm" aria-pressed="${e.warmup}">Încălzire</button></div>
+     <input id="in-reps" class="bigin" type="text" inputmode="numeric" autocomplete="off" value="${e.reps}">
+     <div class="steps"><button type="button" class="step" data-act="step" data-f="reps" data-d="-1" aria-label="Scade o repetare">−</button><button type="button" class="step" data-act="step" data-f="reps" data-d="1" aria-label="Adaugă o repetare">+</button></div></div>
+    <div class="fld"><div class="lr"><label for="in-w">Greutate</label><button type="button" class="pill" id="b-unit" data-act="unit" aria-label="Unitatea: ${e.unit}. Atinge ca să schimbi.">${e.unit}</button></div>
+     <input id="in-w" class="bigin" type="text" inputmode="decimal" autocomplete="off" value="${fmt(e.weight)}">
+     <div class="steps"><button type="button" class="step" data-act="step" data-f="weight" data-d="-1" id="b-wdown" aria-label="Scade ${e.unit === 'kg' ? '2,5 kg' : '5 lb'}">−</button><button type="button" class="step" data-act="step" data-f="weight" data-d="1" id="b-wup" aria-label="Adaugă ${e.unit === 'kg' ? '2,5 kg' : '5 lb'}">+</button></div></div>
+   </div>
+   <button type="button" class="btn pri xl" id="b-save" data-act="saveSet">Salvează setul ${it.sets.length + 1}</button>
+   <div class="exnav"><button type="button" class="btn quiet sm" data-act="move" data-d="-1" ${S.cur === 0 ? 'disabled' : ''}>‹ Anterior</button><span class="m num">Exercițiul ${S.cur + 1} din ${n}</span><button type="button" class="btn quiet sm" data-act="move" data-d="1" ${S.cur >= n - 1 ? 'disabled' : ''}>Următorul ›</button></div>
+  </section>`;
+  return `<div class="wogrid"><div class="stack" style="gap:16px">${head}${chips}
+   <section class="sec"><h1 style="font-size:26px">${esc(exName(it.exId))}</h1><p class="sub num" style="margin:0">${lt ? `Data trecută, ${lt.when}: ${esc(lt.txt)}` : 'Prima dată la acest exercițiu.'}</p></section>
+   ${ex?.eq === 'bara' ? `<figure id="plates" style="margin:0">${platesHtml(e.weight, e.unit)}</figure>` : ''}
+   ${sets}
+   <button type="button" class="btn quiet sm" style="align-self:flex-start;color:var(--red)" data-act="rmItem">Scoate exercițiul din antrenament</button>
+  </div>${panel}</div>`;
+}
+function viewRoutines() {
+  if (S.rdraft) return viewRoutineEdit();
+  return `<div class="stack">${modeNote()}${liveHtml()}<header class="hrow"><div><h1>Rutine</h1><p class="sub">Antrenamente pe care le refolosești. Pornești una cu o atingere.</p></div>${S.routines.length ? `<button type="button" class="btn pri sm" data-act="newR">Rutină nouă</button>` : ''}</header><section class="sec">${routineRows(false)}</section></div>`;
+}
+function viewRoutineEdit() {
+  const d = S.rdraft, conf = S.confirm === 'delR';
+  return `<div class="stack"><div class="wohead"><button type="button" class="ib" data-act="closeR" aria-label="Înapoi la rutine"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><div class="grow"><h1 style="font-size:26px">${d.id ? 'Editează rutina' : 'Rutină nouă'}</h1></div></div>
+  <label class="lab" for="r-name">Nume<input class="inp" id="r-name" maxlength="40" value="${esc(d.name)}" placeholder="de exemplu Împins"></label>
+  <section class="sec"><h2>Exerciții, în ordine</h2>${d.ex.length ? d.ex.map((id, i) => `<div class="ord"><span class="n num">${i + 1}</span><span class="t">${esc(exName(id))}</span>
+   <button type="button" class="ib" data-act="rMove" data-i="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="Mută ${esc(exName(id))} mai sus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"></path></svg></button>
+   <button type="button" class="ib" data-act="rMove" data-i="${i}" data-d="1" ${i === d.ex.length - 1 ? 'disabled' : ''} aria-label="Mută ${esc(exName(id))} mai jos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+   <button type="button" class="ib" data-act="rRm" data-i="${i}" aria-label="Scoate ${esc(exName(id))}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>`).join('') : `<p class="hint" style="margin:0">Adaugă exercițiile în ordinea în care le faci.</p>`}
+   <button type="button" class="btn" style="align-self:flex-start" data-act="pick" data-mode="routine">+ Adaugă exercițiu</button></section>
+  ${d.err ? `<p class="err">${esc(d.err)}</p>` : ''}
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn pri" data-act="rSave">Salvează rutina</button>${d.id ? `<button type="button" class="btn danger" data-act="rDel">${conf ? 'Confirmă ștergerea' : 'Șterge rutina'}</button>` : ''}</div></div>`;
+}
+function viewHistory() {
+  if (S.detail) return viewDetail();
+  const list = done().filter(w => w.finishedAt);
+  return `<div class="stack">${modeNote()}${liveHtml()}<header><h1>Istoric</h1><p class="sub">${list.length ? plural(list.length, 'antrenament terminat', 'antrenamente terminate') : 'Antrenamentele terminate apar aici.'}</p></header>
+  <section>${recentRows(list.slice(0, S.histN))}</section>${list.length > S.histN ? `<button type="button" class="btn" data-act="more">Arată mai multe</button>` : ''}</div>`;
+}
+function viewDetail() {
+  const w = S.workouts.find(x => x.id === S.detail);
+  if (!w) { S.detail = null; return viewHistory(); }
+  const conf = S.confirm === 'delW';
+  return `<div class="stack"><div class="wohead"><button type="button" class="ib" data-act="back" aria-label="Înapoi la istoric"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><div class="grow"><h1 style="font-size:26px">${esc(w.name)}</h1><span class="m num">${longDate(w.startedAt)}, ${mins(w)} min, ${plural(nSets(w), 'set', 'seturi')}, ${volume(w)}</span></div></div>
+  ${w.items.filter(it => it.sets.length).map(it => { const i = w.items.indexOf(it); return `<section class="sec"><h2>${esc(exName(it.exId))}</h2><ol class="sets">${it.sets.map((s, j) => `<li><button type="button" class="set" data-act="editSet" data-w="${esc(w.id)}" data-i="${i}" data-s="${esc(s.id)}" aria-label="Editează setul ${j + 1}"><span class="n num">${j + 1}</span><span class="v num">${s.reps} × ${fmt(s.weight)} ${s.unit}</span>${s.warmup ? '<span class="tag">încălzire</span>' : ''}</button></li>`).join('')}</ol></section>`; }).join('')}
+  <button type="button" class="btn danger" style="align-self:flex-start" data-act="delW">${conf ? 'Confirmă ștergerea' : 'Șterge antrenamentul'}</button></div>`;
+}
+function viewProgress() {
+  const used = usedExercises();
+  if (!used.length) return `<div class="stack">${modeNote()}${liveHtml()}<header><h1>Progres</h1></header><div class="empty"><p>Notează câteva seturi și aici apare graficul cu setul de vârf pentru fiecare exercițiu.</p><button type="button" class="btn pri sm" data-act="go" data-v="acasa">Mergi la Acasă</button></div></div>`;
+  if (!used.includes(S.pex)) S.pex = used[0];
+  const all = series(S.pex), u = S.profile.unit;
+  const days = { '3m': 92, '6m': 183, '1y': 366, all: 1e6 }[S.range];
+  const pts = all.filter(p => p.t >= Date.now() - days * DAY);
+  S._pts = pts;
+  const pr = all.reduce((a, p) => (!a || p.kg > a.kg) ? p : a, null);
+  let finding = 'Setul de vârf';
+  if (pts.length > 1) { const dlt = r05(pts[pts.length - 1].v - pts[0].v); finding = dlt > 0 ? `+${fmt(dlt)} ${u} în acest interval` : dlt < 0 ? `${fmt(dlt)} ${u} în acest interval` : 'Stabil în acest interval'; }
+  return `<div class="stack">${modeNote()}${liveHtml()}<header><h1>Progres</h1><p class="sub">Cel mai greu set de lucru din fiecare zi, fără încălzire.</p></header>
+  <section class="card sec" aria-labelledby="h-chart">
+   <div class="hrow" style="align-items:center"><label for="pex" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Exercițiu</label><select id="pex" class="inp" style="max-width:320px">${used.map(id => `<option value="${esc(id)}" ${id === S.pex ? 'selected' : ''}>${esc(exName(id))}</option>`).join('')}</select>
+   <div style="display:flex;gap:4px;flex-wrap:wrap" role="group" aria-label="Interval">${[['3m', '3 luni'], ['6m', '6 luni'], ['1y', '1 an'], ['all', 'Tot']].map(([k, l]) => `<button type="button" class="chip" data-act="range" data-r="${k}" aria-pressed="${S.range === k}">${l}</button>`).join('')}</div></div>
+   <h2 id="h-chart" style="margin-top:8px">${finding}</h2>
+   ${pr ? `<p class="hint num" style="margin:0">Record personal: <b style="color:var(--ink)">${fmt(r05(pr.v))} ${u} × ${pr.reps}</b>, ${rel(pr.t)}.</p>` : ''}
+   ${pts.length ? `<div class="fig" id="fig"><svg aria-hidden="true"></svg></div>` : `<p class="hint">Nicio zi cu seturi în acest interval. Alege „Tot”.</p>`}
+  </section>
+  ${pts.length ? `<section class="sec"><h2>Pe zile</h2><div class="scroll"><table class="num"><thead><tr><th>Data</th><th class="r">Set de vârf</th><th class="r">Repetări</th></tr></thead><tbody>${pts.slice().reverse().slice(0, 12).map(p => `<tr><td>${longDate(p.t)}</td><td class="r">${fmt(r05(p.v))} ${u}</td><td class="r">${p.reps}</td></tr>`).join('')}</tbody></table></div></section>` : ''}</div>`;
+}
+function viewSettings() {
+  const p = S.profile;
+  return `<div class="stack">${modeNote()}${liveHtml()}<header><h1>Setări</h1></header>
+  <section class="sec"><h2>Unitatea preferată</h2><p class="hint" style="margin:0">Pentru seturi noi, grafice și volum. Seturile vechi rămân în unitatea în care le-ai notat.</p><div class="seg" role="group" aria-label="Unitatea preferată"><button type="button" data-act="setUnit" data-u="kg" aria-pressed="${p.unit === 'kg'}">kg</button><button type="button" data-act="setUnit" data-u="lb" aria-pressed="${p.unit === 'lb'}">lb</button></div></section>
+  <section class="sec"><h2>Obiectiv săptămânal</h2><p class="hint" style="margin:0">Câte antrenamente bifează o săptămână în serie.</p><div style="display:flex;align-items:center;gap:16px"><button type="button" class="step" style="width:64px" data-act="goal" data-d="-1" aria-label="Scade obiectivul" ${p.goal <= 1 ? 'disabled' : ''}>−</button><span class="num" style="font-size:40px;font-weight:800;font-stretch:62%;min-width:28px;text-align:center" aria-live="polite">${p.goal}</span><button type="button" class="step" style="width:64px" data-act="goal" data-d="1" aria-label="Crește obiectivul" ${p.goal >= 7 ? 'disabled' : ''}>+</button><span class="hint">${p.goal === 1 ? 'antrenament' : 'antrenamente'} pe săptămână</span></div></section>
+  <section class="sec"><h2>Unde sunt datele</h2><p class="hint" style="margin:0">${S.mode === 'db' ? 'În zona ta privată a acestei pagini, în contul tău claude.ai. Nici cei cu care partajezi pagina nu le văd.' : 'În acest browser. Deschide pagina din claude.ai ca să le salvezi în cont.'}</p></section>
+  ${SAMPLE.some(([n]) => !S.routines.some(r => norm(r.name) === norm(n))) ? `<section class="sec"><h2>Rutine de pornire</h2><button type="button" class="btn" style="align-self:flex-start" data-act="sample">Adaugă Împins, Tras și Picioare</button></section>` : ''}</div>`;
+}
+
+/* ---------- render ---------- */
+let ro = null;
+function typing() { const el = document.activeElement; return !!el && ((el.tagName === 'INPUT' && !['checkbox', 'radio', 'button'].includes(el.type)) || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') && (app.contains(el) || sheetRoot.contains(el)); }
+function render() {
+  if (typing()) { S.dirty = true; return; }
+  S.dirty = false;
+  const v = S.view;
+  document.body.classList.toggle('in-wo', v === 'antrenament' && !!active());
+  const body = { acasa: viewHome, antrenament: viewWorkout, rutine: viewRoutines, istoric: viewHistory, progres: viewProgress, setari: viewSettings }[v] || viewHome;
+  const html = body();
+  app.innerHTML = navHtml() + `<main class="main" id="main">${html}</main>`;
+  if (ro) { ro.disconnect(); ro = null; }
+  const fig = $('#fig'); if (fig) { ro = new ResizeObserver(drawChart); ro.observe(fig); }
+  const sel = $('.chip[aria-pressed=true]', app); if (sel && v === 'antrenament') sel.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+function drawChart() {
+  const box = $('#fig'); if (!box) return;
+  const svg = box.querySelector('svg'), pts = S._pts || [], W = box.clientWidth, H = box.clientHeight;
+  if (!pts.length || !W) { svg.innerHTML = ''; return; }
+  const L = 48, R = 20, T = 18, B = 28, u = S.profile.unit;
+  let t0 = pts[0].t, t1 = pts[pts.length - 1].t; if (t1 - t0 < DAY) { t0 -= 3 * DAY; t1 += 3 * DAY; }
+  let lo = Math.min(...pts.map(p => p.v)), hi = Math.max(...pts.map(p => p.v));
+  const step = [1, 2.5, 5, 10, 20, 25, 50, 100].find(s => (hi - lo + s) / s <= 5) || 100;
+  lo = Math.floor(lo / step) * step - (hi === lo ? step : 0); hi = Math.ceil(hi / step) * step + (hi === lo ? step : 0); if (hi === lo) hi = lo + step;
+  const x = t => L + (t - t0) / (t1 - t0) * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  let g = '';
+  for (let v = lo; v <= hi + 1e-9; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"></line><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="13" fill="var(--muted)">${fmt(v)}</text>`;
+  const m = new Date(t0); m.setDate(1); m.setHours(0, 0, 0, 0); m.setMonth(m.getMonth() + 1);
+  let k = 0; const every = W < 520 ? 2 : 1;
+  while (m.getTime() <= t1) { if (k++ % every === 0) { const xx = x(m.getTime()); g += `<line x1="${xx}" x2="${xx}" y1="${H - B}" y2="${H - B + 5}" stroke="var(--muted)"></line><text x="${xx + 4}" y="${H - 6}" font-size="13" fill="var(--muted)">${m.toLocaleDateString('ro-RO', { month: 'short' })}</text>`; } m.setMonth(m.getMonth() + 1); }
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + x(p.t).toFixed(1) + ' ' + y(p.v).toFixed(1)).join(' ');
+  const area = line + ` L${x(pts[pts.length - 1].t).toFixed(1)} ${H - B} L${x(pts[0].t).toFixed(1)} ${H - B} Z`;
+  const best = pts.reduce((a, p) => p.v > a.v ? p : a, pts[0]);
+  const bx = x(best.t), by = y(best.v), left = bx > W - 140;
+  g += `<path d="${area}" fill="var(--blue)" fill-opacity=".1"></path><path d="${line}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>`;
+  g += pts.map(p => `<circle cx="${x(p.t).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${p === best ? 6 : 3.5}" fill="${p === best ? 'var(--blue)' : 'var(--surf)'}" stroke="var(--blue)" stroke-width="2"></circle>`).join('');
+  g += `<text x="${left ? bx - 12 : bx + 12}" y="${Math.max(14, by - 10)}" text-anchor="${left ? 'end' : 'start'}" font-size="14" font-weight="600" fill="var(--ink)">Record ${fmt(r05(best.v))} ${u}</text>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = g;
+}
+
+/* ---------- sheets ---------- */
+function renderSheet() {
+  const sh = S.sheet;
+  if (!sh) { sheetRoot.innerHTML = ''; return; }
+  let inner = '';
+  if (sh.type === 'pick') {
+    inner = sh.custom ? `<div class="sh"><h2>Exercițiu propriu</h2><button type="button" class="btn quiet sm" data-act="closeSheet">Închide</button></div>
+     <label class="lab" for="c-name">Nume<input class="inp" id="c-name" maxlength="60" value="${esc(sh.cname || sh.q || '')}"></label>
+     <div class="grid2"><label class="lab" for="c-group">Grupă musculară<select class="inp" id="c-group">${Object.entries(GROUPS).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label>
+     <label class="lab" for="c-eq">Echipament<select class="inp" id="c-eq">${Object.entries(EQ).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label></div>
+     ${sh.err ? `<p class="err">${esc(sh.err)}</p>` : ''}
+     <button type="button" class="btn pri wide" data-act="saveCustom">Salvează exercițiul</button>`
+    : `<div class="sh"><h2>Alege exercițiul</h2><button type="button" class="btn quiet sm" data-act="closeSheet">Închide</button></div>
+     <label class="lab" for="q" style="gap:0"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Caută</span><input class="inp" id="q" type="search" placeholder="Caută, de exemplu genuflexiuni" autocomplete="off" value="${esc(sh.q || '')}"></label>
+     <div class="chips" role="group" aria-label="Grupă musculară">${[['', 'Toate'], ...Object.entries(GROUPS)].map(([k, l]) => `<button type="button" class="chip" data-act="pg" data-g="${k}" aria-pressed="${(sh.g || '') === k}">${l}</button>`).join('')}</div>
+     <div class="plist" id="plist">${pickList()}</div>
+     <button type="button" class="btn wide" data-act="custom">Adaugă exercițiu propriu</button>`;
+  } else if (sh.type === 'set') {
+    const w = S.workouts.find(x => x.id === sh.wid), s = w?.items[sh.i]?.sets.find(x => x.id === sh.sid);
+    if (!s) { S.sheet = null; sheetRoot.innerHTML = ''; return; }
+    const d = new Date(s.at || w.startedAt), dv = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    inner = `<div class="sh"><h2>Editează setul</h2><button type="button" class="btn quiet sm" data-act="closeSheet">Închide</button></div>
+     <p class="hint" style="margin:0">${esc(exName(w.items[sh.i].exId))}</p>
+     <div class="grid2"><label class="lab" for="e-reps">Repetări<input class="inp num" id="e-reps" inputmode="numeric" value="${s.reps}"></label>
+     <label class="lab" for="e-w">Greutate<input class="inp num" id="e-w" inputmode="decimal" value="${fmt(s.weight)}"></label></div>
+     <div class="grid2"><label class="lab" for="e-u">Unitate<select class="inp" id="e-u"><option value="kg" ${s.unit === 'kg' ? 'selected' : ''}>kg</option><option value="lb" ${s.unit === 'lb' ? 'selected' : ''}>lb</option></select></label>
+     <label class="lab" for="e-d">Data<input class="inp" id="e-d" type="date" value="${dv}"></label></div>
+     <label class="chk" for="e-warm"><input type="checkbox" id="e-warm" ${s.warmup ? 'checked' : ''}>Set de încălzire</label>
+     ${sh.err ? `<p class="err">${esc(sh.err)}</p>` : ''}
+     <button type="button" class="btn pri wide" data-act="sheetSave">Salvează modificările</button>
+     <button type="button" class="btn danger wide" data-act="sheetDel">Șterge setul</button>`;
+  }
+  sheetRoot.innerHTML = `<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="${sh.type === 'pick' ? 'Alege exercițiul' : 'Editează setul'}">${inner}</div></div>`;
+  const f = $('#q') || $('#c-name') || $('#e-reps'); if (f && sh.type === 'pick') f.focus();
+}
+function pickList() {
+  const sh = S.sheet, q = norm(sh.q || ''), g = sh.g || '';
+  const all = [...CAT, ...S.exercises].filter(e => (!g || e.group === g) && (!q || norm(e.name).includes(q)));
+  const recentIds = usedExercises().slice(0, 6);
+  const recent = !q && !g ? recentIds.map(exById).filter(Boolean) : [];
+  const rest = all.filter(e => !recent.includes(e)).sort((a, b) => a.name.localeCompare(b.name, 'ro'));
+  const row = e => `<button type="button" class="pit" data-act="choose" data-id="${esc(e.id)}"><span>${esc(e.name)}</span><span class="m">${GROUPS[e.group] || ''}${e.id.startsWith('u-') ? ', propriu' : ''}</span></button>`;
+  if (!recent.length && !rest.length) return `<p class="hint">Niciun exercițiu nu se potrivește. Îl poți adăuga ca exercițiu propriu.</p>`;
+  return (recent.length ? `<p class="m" style="margin:8px 0 4px">Folosite recent</p>${recent.map(row).join('')}<p class="m" style="margin:16px 0 4px">Toate</p>` : '') + rest.map(row).join('');
+}
+
+/* ---------- toast ---------- */
+let tt = null;
+function toast(msg, undo) {
+  clearTimeout(tt);
+  toastEl.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button type="button" id="t-undo">Anulează</button>' : ''}`;
+  toastEl.hidden = false;
+  if (undo) $('#t-undo').onclick = () => { toastEl.hidden = true; undo(); };
+  tt = setTimeout(() => { toastEl.hidden = true; }, undo ? 6000 : 2600);
+}
+
+/* ---------- entry helpers ---------- */
+function entryUI() {
+  const e = S.entry; if (!e) return;
+  const r = $('#in-reps'), w = $('#in-w');
+  if (r && document.activeElement !== r) r.value = e.reps;
+  if (w && document.activeElement !== w) w.value = fmt(e.weight);
+  const u = $('#b-unit'); if (u) { u.textContent = e.unit; u.setAttribute('aria-label', `Unitatea: ${e.unit}. Atinge ca să schimbi.`); }
+  const wm = $('#b-warm'); if (wm) wm.setAttribute('aria-pressed', e.warmup);
+  const st = e.unit === 'kg' ? '2,5 kg' : '5 lb';
+  $('#b-wup')?.setAttribute('aria-label', 'Adaugă ' + st); $('#b-wdown')?.setAttribute('aria-label', 'Scade ' + st);
+  const pl = $('#plates'); if (pl) pl.innerHTML = platesHtml(e.weight, e.unit);
+}
+const go = v => { S.view = v; S.detail = null; S.rdraft = null; S.confirm = null; try { if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v); } catch (e) {} render(); window.scrollTo(0, 0); };
+let ct = null;
+function confirmStep(key) { if (S.confirm === key) { S.confirm = null; clearTimeout(ct); return true; } S.confirm = key; clearTimeout(ct); ct = setTimeout(() => { S.confirm = null; render(); }, 4000); render(); return false; }
+function startWorkout(r) {
+  const a = active();
+  if (a) { toast('Ai deja un antrenament în curs. Îl termini, apoi pornești altul.'); go('antrenament'); return; }
+  const w = { id: rid(), name: r ? r.name : 'Antrenament liber', routineId: r ? r.id : null, startedAt: Date.now(), finishedAt: null, items: r ? r.ex.filter(id => exById(id)).map(exId => ({ exId, sets: [] })) : [] };
+  S.cur = 0; S.entryFor = null;
+  store.put('workouts', w); go('antrenament');
+  if (!r) { S.sheet = { type: 'pick', mode: 'workout' }; renderSheet(); }
+}
+function addSample() {
+  const have = new Set(S.routines.map(r => norm(r.name)));
+  let t = Date.now();
+  for (const [name, exs] of SAMPLE) if (!have.has(norm(name))) store.put('routines', { id: rid(), name, ex: exs.map(n => 'c-' + slug(n)), createdAt: t++, updatedAt: t });
+  toast('Am adăugat rutinele Împins, Tras și Picioare.');
+}
+
+/* ---------- actions ---------- */
+const A = {
+  go: d => go(d.v),
+  free: () => startWorkout(null),
+  start: d => startWorkout(S.routines.find(r => r.id === d.id)),
+  sample: addSample,
+  selEx: d => { S.cur = +d.i; render(); },
+  move: d => { S.cur += +d.d; render(); },
+  pick: d => { S.sheet = { type: 'pick', mode: d.mode, q: '', g: '' }; renderSheet(); },
+  pg: d => { S.sheet.g = d.g; renderSheet(); },
+  custom: () => { S.sheet.custom = true; renderSheet(); },
+  closeSheet: () => { S.sheet = null; renderSheet(); if (S.dirty) render(); },
+  scrim: (d, el, ev) => { if (ev.target === el) A.closeSheet(); },
+  choose: d => choose(d.id),
+  saveCustom: () => {
+    const name = ($('#c-name').value || '').trim().replace(/\s+/g, ' ');
+    if (!name) { S.sheet.err = 'Scrie numele exercițiului.'; S.sheet.cname = name; renderSheet(); return; }
+    if ([...CAT, ...S.exercises].some(e => norm(e.name) === norm(name))) { S.sheet.err = 'Există deja un exercițiu cu numele ăsta.'; S.sheet.cname = name; renderSheet(); return; }
+    const e = { id: 'u-' + rid(), name, group: $('#c-group').value, eq: $('#c-eq').value, createdAt: Date.now() };
+    store.put('exercises', e); choose(e.id);
+  },
+  step: d => {
+    const e = S.entry, dir = +d.d;
+    if (d.f === 'reps') e.reps = Math.min(100, Math.max(1, (e.reps || 0) + dir));
+    else e.weight = Math.min(1000, Math.max(0, r05((e.weight || 0) + dir * (e.unit === 'kg' ? 2.5 : 5))));
+    entryUI();
+  },
+  unit: () => { const e = S.entry, nu = e.unit === 'kg' ? 'lb' : 'kg'; e.weight = r05(fromKg(toKg(e.weight, e.unit), nu)); e.unit = nu; entryUI(); },
+  warm: () => { S.entry.warmup = !S.entry.warmup; entryUI(); },
+  saveSet: () => {
+    readEntry();
+    const e = S.entry;
+    if (!(e.reps >= 1 && e.reps <= 100)) { toast('Repetările trebuie să fie între 1 și 100.'); return; }
+    if (!(e.weight >= 0 && e.weight <= 1000)) { toast('Greutatea trebuie să fie între 0 și 1000.'); return; }
+    const w = clone(active()); const it = w.items[S.cur];
+    it.sets.push({ id: rid(), reps: e.reps, weight: e.weight, unit: e.unit, warmup: !!e.warmup, at: Date.now() });
+    S.entry = { ...e, warmup: false }; S.entryFor = w.id + ':' + S.cur + ':' + it.exId;
+    store.put('workouts', w);
+    toast(`Set salvat: ${e.reps} × ${fmt(e.weight)} ${e.unit}`);
+    const last = [...app.querySelectorAll('.set')].pop(); if (last) last.scrollIntoView({ block: 'nearest' });
+  },
+  rmItem: () => {
+    const w = clone(active()), it = w.items[S.cur];
+    if (it.sets.length && !confirmStepRm()) return;
+    w.items.splice(S.cur, 1); S.cur = Math.max(0, S.cur - 1); S.entryFor = null; store.put('workouts', w);
+  },
+  finish: () => {
+    if (!confirmStep('finish')) return;
+    const w = clone(active()); const n = nSets(w);
+    if (!n) { store.del('workouts', w.id); toast('Antrenament anulat: nu avea niciun set.'); }
+    else { w.items = w.items.filter(it => it.sets.length); w.finishedAt = Date.now(); store.put('workouts', w); toast(`Antrenament terminat: ${plural(n, 'set', 'seturi')}, ${mins(w)} min`); }
+    go('acasa');
+  },
+  editSet: d => { S.sheet = { type: 'set', wid: d.w, i: +d.i, sid: d.s }; renderSheet(); },
+  sheetSave: () => {
+    const sh = S.sheet, w = clone(S.workouts.find(x => x.id === sh.wid)), s = w.items[sh.i].sets.find(x => x.id === sh.sid);
+    const reps = parseInt($('#e-reps').value, 10), weight = pnum($('#e-w').value), dv = $('#e-d').value;
+    if (!(reps >= 1 && reps <= 100)) { sh.err = 'Repetările trebuie să fie între 1 și 100.'; renderSheet(); return; }
+    if (!(weight >= 0 && weight <= 1000)) { sh.err = 'Greutatea trebuie să fie între 0 și 1000.'; renderSheet(); return; }
+    const old = new Date(s.at || w.startedAt);
+    if (dv) { const [y, m, dd] = dv.split('-').map(Number); s.at = new Date(y, m - 1, dd, old.getHours(), old.getMinutes()).getTime(); }
+    Object.assign(s, { reps, weight, unit: $('#e-u').value, warmup: $('#e-warm').checked });
+    S.sheet = null; renderSheet(); S.entryFor = null; store.put('workouts', w); toast('Modificările setului sunt salvate.');
+  },
+  sheetDel: () => {
+    const sh = S.sheet, w = clone(S.workouts.find(x => x.id === sh.wid)), sets = w.items[sh.i].sets, j = sets.findIndex(x => x.id === sh.sid);
+    const [gone] = sets.splice(j, 1); S.sheet = null; renderSheet(); S.entryFor = null; store.put('workouts', w);
+    toast('Set șters.', () => { const cur = S.workouts.find(x => x.id === sh.wid); if (!cur) return; const c = clone(cur); if (!c.items[sh.i]) return; c.items[sh.i].sets.splice(j, 0, gone); S.entryFor = null; store.put('workouts', c); });
+  },
+  newR: () => { S.view = 'rutine'; S.rdraft = { id: null, name: '', ex: [] }; render(); },
+  editR: d => { const r = S.routines.find(x => x.id === d.id); if (r) { S.rdraft = { id: r.id, name: r.name, ex: [...r.ex], createdAt: r.createdAt }; render(); } },
+  closeR: () => { S.rdraft = null; S.confirm = null; render(); },
+  rMove: d => { const a = S.rdraft.ex, i = +d.i, j = i + +d.d; [a[i], a[j]] = [a[j], a[i]]; render(); },
+  rRm: d => { S.rdraft.ex.splice(+d.i, 1); render(); },
+  rSave: () => {
+    const dr = S.rdraft; dr.name = ($('#r-name').value || '').trim();
+    if (!dr.name) { dr.err = 'Dă un nume rutinei.'; render(); return; }
+    if (!dr.ex.length) { dr.err = 'Adaugă cel puțin un exercițiu.'; render(); return; }
+    store.put('routines', { id: dr.id || rid(), name: dr.name, ex: dr.ex, createdAt: dr.createdAt || Date.now(), updatedAt: Date.now() });
+    S.rdraft = null; toast('Rutina e salvată.'); render();
+  },
+  rDel: () => { if (!confirmStep('delR')) return; const id = S.rdraft.id; S.rdraft = null; store.del('routines', id); toast('Rutină ștearsă. Antrenamentele făcute cu ea rămân în istoric.'); },
+  detail: d => { S.view = 'istoric'; S.detail = d.id; S.confirm = null; render(); window.scrollTo(0, 0); },
+  back: () => { S.detail = null; S.confirm = null; render(); },
+  delW: () => { if (!confirmStep('delW')) return; const id = S.detail; S.detail = null; store.del('workouts', id); toast('Antrenament șters.'); },
+  more: () => { S.histN += 30; render(); },
+  range: d => { S.range = d.r; render(); },
+  setUnit: d => store.profile({ unit: d.u }),
+  goal: d => store.profile({ goal: Math.min(7, Math.max(1, (S.profile.goal || 3) + +d.d)) })
+};
+function confirmStepRm() { return confirmStep('rmItem') ? true : (toast('Exercițiul are seturi. Atinge din nou ca să-l scoți.'), false); }
+function choose(id) {
+  const sh = S.sheet; S.sheet = null; renderSheet();
+  if (sh.mode === 'routine') { if (S.rdraft && !S.rdraft.ex.includes(id)) S.rdraft.ex.push(id); S.rdraft && (S.rdraft.err = ''); render(); return; }
+  const w = clone(active()); if (!w) return;
+  let i = w.items.findIndex(it => it.exId === id);
+  if (i < 0) { w.items.push({ exId: id, sets: [] }); i = w.items.length - 1; }
+  S.cur = i; S.entryFor = null; store.put('workouts', w);
+}
+function readEntry() {
+  const e = S.entry, r = $('#in-reps'), w = $('#in-w');
+  if (r) { const v = parseInt(r.value, 10); e.reps = isNaN(v) ? NaN : v; }
+  if (w) { const v = pnum(w.value); e.weight = isNaN(v) ? NaN : v; }
+}
+
+document.addEventListener('click', ev => {
+  const el = ev.target.closest('[data-act]'); if (!el || el.disabled) return;
+  const f = A[el.dataset.act]; if (f) f(el.dataset, el, ev);
+});
+document.addEventListener('input', ev => {
+  const t = ev.target;
+  if (t.id === 'q') { S.sheet.q = t.value; $('#plist').innerHTML = pickList(); }
+  else if (t.id === 'r-name' && S.rdraft) S.rdraft.name = t.value;
+  else if (t.id === 'c-name' && S.sheet) S.sheet.cname = t.value;
+  else if (t.id === 'in-reps' || t.id === 'in-w') { readEntry(); if (t.id === 'in-w' && S.entry.weight >= 0) { const pl = $('#plates'); if (pl) pl.innerHTML = platesHtml(S.entry.weight, S.entry.unit); } }
+});
+document.addEventListener('change', ev => {
+  if (ev.target.id === 'pex') { S.pex = ev.target.value; ev.target.blur(); render(); }
+});
+document.addEventListener('focusout', ev => {
+  if (ev.target.id === 'in-reps' || ev.target.id === 'in-w') { readEntry(); const e = S.entry; if (isNaN(e.reps)) e.reps = 1; if (isNaN(e.weight)) e.weight = 0; entryUI(); }
+  setTimeout(() => { if (S.dirty && !typing()) render(); }, 300);
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && S.sheet) { A.closeSheet(); return; }
+  if (S.view !== 'antrenament' || S.sheet || typing() || !S.entry || !$('#b-save')) return;
+  if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') { ev.preventDefault(); A.step({ f: ev.shiftKey ? 'weight' : 'reps', d: ev.key === 'ArrowUp' ? 1 : -1 }); }
+  else if (ev.key === 'Enter' && document.activeElement === document.body) { ev.preventDefault(); A.saveSet(); }
+});
+window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (v && v !== S.view && ['acasa', 'antrenament', 'istoric', 'rutine', 'progres', 'setari'].includes(v)) go(v); });
+setInterval(() => { for (const el of document.querySelectorAll('[data-since]')) el.textContent = clock(Date.now() - +el.dataset.since); }, 1000);
+
+/* ---------- boot ---------- */
+async function boot() {
+  const h = location.hash.slice(1); if (['acasa', 'antrenament', 'istoric', 'rutine', 'progres', 'setari'].includes(h)) S.view = h;
+  render();
+  let db = null, user = null;
+  try { const use = window.claude && window.claude.use; if (use) [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]); } catch (e) {}
+  let uid = null; try { uid = user ? await user.id() : null; } catch (e) {}
+  if (!db || !uid) { S.mode = 'memory'; loadLocal(); render(); return; }
+  const base = db.doc(`data/users/${uid}/profile`);
+  refs = { profile: base, routines: base.collection('routines'), workouts: base.collection('workouts'), exercises: base.collection('exercises') };
+  const seen = new Set();
+  const ready = k => { seen.add(k); if (seen.size === 4 && S.mode === 'loading') S.mode = 'db'; render(); };
+  const onErr = e => { if (e && e.code !== 'unavailable') toast('Datele nu se mai actualizează. Reîncarcă pagina.'); };
+  base.onSnapshot(s => { if (s.exists) S.profile = { ...DEF, ...clone(s.data()) }; ready('p'); }, onErr);
+  refs.routines.onSnapshot(q => { S.routines = q.docs.map(d => clone(d.data())); sortAll(); ready('r'); }, onErr);
+  refs.workouts.orderBy('startedAt', 'desc').limit(1000).onSnapshot(q => { S.workouts = q.docs.map(d => clone(d.data())); sortAll(); ready('w'); }, onErr);
+  refs.exercises.onSnapshot(q => { S.exercises = q.docs.map(d => clone(d.data())); ready('e'); }, onErr);
+  setTimeout(() => { if (S.mode === 'loading') { S.mode = 'db'; render(); } }, 12000);
+}
+boot();
+}
+</script>
