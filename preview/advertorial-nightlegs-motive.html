@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>NightLegs articol B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE articol de revistă care vinde, ton calm
+   IDEA o pagină din „Ghidul Somnului”, apoi blocuri poză + text ca la un listicle premium
+   PICTURE pozele lui Flavian; acum casete numerotate cu descrierea pozei
+   COLOUR UtilPerfect: verde #5E7B4E, cărămiziu #C8664A / #A9502F, roz-pal #F0D3C7, crem #FAF6EF
+   TYPE Source Serif 4 pentru titlul articolului, Nunito pentru restul
+   LAYOUT laptop: antet pe o coloană, apoi poză stânga / text dreapta; telefon: totul pe o coloană */
+:root{color-scheme:light;--green:#5E7B4E;--green-d:#3F5636;--clay:#C8664A;--clay-d:#A9502F;--blush:#F0D3C7;--cream:#FAF6EF;--white:#fff;--ink:#1F2A1B;--text:#3B4337;--mut:#646B5F;--line:#E6DFD3;--font:"Nunito",-apple-system,"Segoe UI",sans-serif;--serif:"Source Serif 4",Georgia,serif;--gut:max(5vw,16px,env(safe-area-inset-left,0px))}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--text);font:400 16px/1.65 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+b,strong{color:var(--ink);font-weight:800}
+.wrap{max-width:1000px;margin:0 auto;padding-left:var(--gut);padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.narrow{max-width:760px}
+
+/* bara cu cronometru */
+.topbar{background:var(--clay-d);color:#fff;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px));display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 20px}
+.topbar .msg{font:900 12px/1.2 var(--font);letter-spacing:.05em;text-transform:uppercase;text-align:center}
+.topbar .msg small{display:block;font:700 11px var(--font);letter-spacing:0;text-transform:none;opacity:.9}
+.timer{display:flex;gap:4px;align-items:flex-start}
+.timer .u{text-align:center;min-width:28px}
+.timer .u b{display:block;color:inherit;font:900 18px/1 var(--font);font-variant-numeric:tabular-nums}
+.timer .u small{font:700 9px var(--font);text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.timer .sep{font:900 16px/1 var(--font);opacity:.75}
+
+/* antetul de articol */
+.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;padding-bottom:12px;border-bottom:3px solid var(--ink)}
+.mast .name{font:800 26px/1 var(--font);letter-spacing:-.02em;color:var(--ink)}
+.mast .sec{font:700 12px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.kicker{font:800 13px var(--font);letter-spacing:.09em;text-transform:uppercase;color:var(--clay-d);margin:24px 0 10px}
+h1{font:700 clamp(30px,4.6vw,44px)/1.16 var(--serif);color:var(--ink);letter-spacing:-.01em;margin:0 0 14px}
+.by{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--mut);margin-bottom:22px}
+.adv{font:700 12.5px var(--font);color:var(--mut);border:1px solid var(--line);background:var(--cream);padding:2px 8px;border-radius:5px}
+
+/* casete pentru poze */
+.ph{position:relative;background:var(--cream);border:2px dashed #D9B9AB;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:18px;color:var(--mut)}
+.ph svg{width:34px;height:34px;color:var(--clay)}
+.ph .n{font:900 13px var(--font);letter-spacing:.1em;color:var(--clay-d)}
+.ph .d{font:700 15px/1.4 var(--font);color:var(--ink);max-width:30ch}
+.ph .r{font-size:12.5px}
+.ph.wide{aspect-ratio:16/9}
+.ph.sq{aspect-ratio:1/1}
+.cap{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+
+/* text de articol */
+.lead p{font-size:17px;margin:0 0 16px}
+.lead{padding-top:26px;padding-bottom:8px}
+
+/* blocuri poză + text */
+.blocks{padding-top:8px;padding-bottom:24px}
+.block{display:grid;gap:18px;align-items:center;padding:28px 0}
+.block h2{font:800 clamp(21px,2.6vw,25px)/1.22 var(--font);letter-spacing:-.015em;color:var(--ink);margin:0 0 12px}
+.block p{margin:0 0 11px;font-size:15.5px}
+.block p.key{font-weight:800;color:var(--ink);margin-top:14px}
+.quote{border-top:1px solid var(--line);padding-top:10px;margin:14px 0 0;font-style:italic;font-size:15px}
+.quote cite{display:block;font-style:normal;font-weight:800;font-size:13.5px;color:var(--ink);margin-top:4px}
+.quote cite span{color:#B7812A}
+.steps{margin:6px 0 12px;padding-left:22px}
+.steps li{margin-bottom:6px}
+.btn-sm{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--clay-d);color:#fff;text-decoration:none;font:800 12.5px var(--font);letter-spacing:.03em;text-transform:uppercase;padding:11px 18px;border-radius:999px;box-shadow:0 6px 14px -6px rgba(169,80,47,.6)}
+.btn-sm:hover{background:#934426}
+
+/* cutia cu cronometru și oferta */
+.final{text-align:center;padding-top:16px;padding-bottom:36px}
+.stock{max-width:520px;margin:0 auto;background:var(--clay-d);color:#fff;border-radius:6px;padding:14px 16px 16px}
+.stock .h{font:900 12px var(--font);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.stock .timer{justify-content:center;gap:10px}
+.stock .timer .u b{font-size:28px}
+.stock .timer .sep{font-size:24px}
+.offer-line{font:900 19px var(--font);color:var(--ink);margin:18px 0 4px}
+.offer-sub{font-size:14px;color:var(--mut);margin:0 0 14px}
+.btn-lg{display:inline-flex;align-items:center;gap:8px;background:var(--clay-d);color:#fff;text-decoration:none;font:900 15px var(--font);letter-spacing:.05em;text-transform:uppercase;padding:15px 30px;border-radius:999px;box-shadow:0 10px 22px -10px rgba(169,80,47,.7)}
+.btn-lg:hover{background:#934426}
+.guar{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;color:var(--mut);margin-top:12px}
+.guar svg{width:15px;height:15px;color:var(--green)}
+
+/* blocul mare de produs */
+.product{background:linear-gradient(180deg,var(--cream),var(--blush));text-align:center;padding-top:34px}
+.product h2{font:900 clamp(26px,4.6vw,42px)/1.08 var(--font);letter-spacing:-.02em;margin:0;color:var(--ink);text-transform:uppercase}
+.product h2 span{display:block;color:var(--clay-d)}
+.product .box{max-width:520px;margin:24px auto 0;position:relative}
+.product .ph{border-radius:14px 14px 0 0;border-bottom:0;background:rgba(255,255,255,.55)}
+.ribbon{position:absolute;left:50%;bottom:24px;transform:translateX(-50%) rotate(-2deg);background:var(--clay-d);color:#fff;font:900 16px/1.15 var(--font);text-transform:uppercase;padding:10px 22px;border-radius:6px;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);white-space:nowrap;text-decoration:none}
+.ribbon small{display:block;font:800 11.5px var(--font);opacity:.9;text-transform:none}
+
+/* footer */
+.footer{background:var(--green-d);color:rgba(255,255,255,.82);font-size:13px;line-height:1.6;padding-top:32px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.footer .name{font:800 20px var(--font);color:#fff;margin-bottom:10px}
+.footer p{max-width:680px;margin:0 0 8px}
+.footer .copy{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);font-size:12px;opacity:.8}
+
+@media (min-width:760px){
+  .block{grid-template-columns:.9fr 1.1fr;gap:44px}
+}
+@media (max-width:420px){.mast .sec{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="msg">Oferta de azi<small>Plata la livrare · Retur în 14 zile</small></div>
+  <div class="timer js-timer" aria-label="Timp rămas din oferta de azi">
+    <div class="u"><b data-h>04</b><small>Ore</small></div><span class="sep">:</span>
+    <div class="u"><b data-m>59</b><small>Min</small></div><span class="sep">:</span>
+    <div class="u"><b data-s>59</b><small>Sec</small></div>
+  </div>
+</div>
+
+<header class="wrap narrow">
+  <div class="mast"><span class="name">Ghidul Somnului</span><span class="sec">Sănătate · Somn</span></div>
+  <div class="kicker">Somn · Picioare neliniștite</div>
+  <h1>Te dor nopțile mai mult decât picioarele? Ce au descoperit oamenii care nu mai puteau sta liniștiți în pat</h1>
+  <div class="by"><span class="adv">Advertorial</span><span>· Timp de citire: 4 minute</span></div>
+  <div class="ph wide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span class="n">POZA 1</span><span class="d">Femeie trează pe marginea patului, noaptea, cu ceasul de pe noptieră la 2:47</span><span class="r">lată, 16:9</span></div>
+  <p class="cap">Pentru mulți, partea grea nu e ziua. E momentul în care se sting luminile.</p>
+</header>
+
+<section class="lead wrap narrow">
+  <p>E 2:47. Toată casa doarme, iar tu stai pe marginea patului și îți miști picioarele. Nu te doare nimic. Doar că, de cum te întinzi, apare senzația aceea care nu se oprește decât dacă te ridici și mergi.</p>
+  <p>Dacă ți se întâmplă des, nu ești singurul. Problema apare la până la 1 din 10 adulți. Și aproape toți au deja o listă cu lucruri încercate.</p>
+  <p>Pe lângă toate astea, tot mai mulți oameni încearcă acum ceva simplu: o bandă pe talpă, pe care o poartă în pat. Iată de ce.</p>
+</section>
+<main class="blocks wrap">
+  <article class="block">
+    <div class="ph sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span class="n">POZA 2</span><span class="d">Un ciorap legat strâns peste talpă, prim-plan</span><span class="r">pătrată, 1:1</span></div>
+    <div>
+      <h2>Motivul 1. Pornește de la un truc pe care mulți îl foloseau deja</h2>
+      <p>Pe grupurile despre picioare neliniștite apare des același sfat: îți legi un ciorap strâns peste talpă. Alții își apasă arcul tălpii cu degetul mare până adorm.</p><p>Ciorapul se desface când te întorci, iar degetul obosește. Banda NightLegs ține aceeași apăsare pe loc, cu o pernuță fermă sub arcul tălpii.</p><p class="key">Același truc, doar că nu se desface la prima întoarcere.</p>
+      <a class="btn-sm js-cta" href="#">Vezi oferta de azi →</a>
+    </div>
+  </article>
+  <article class="block">
+    <div class="ph sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span class="n">POZA 3</span><span class="d">Femeie trează în pat, noaptea, cu telefonul aprins lângă ea</span><span class="r">pătrată, 1:1</span></div>
+    <div>
+      <h2>Motivul 2. E făcută pentru noapte, nu pentru zi</h2>
+      <p>Ciorapii de compresie sunt pentru mers. Masajul durează 20 de minute. Pastilele au nevoie de timp. Senzația apare însă când stai nemișcat în pat.</p><p>Banda e plată, fără catarame, fir sau baterii. Dormi pe spate sau pe o parte, iar degetele și călcâiul rămân libere.</p><blockquote class="quote">„Ciorapi de compresie, magneziu, un masager de 20 de minute. Nimic n-a mers. Pernuța asta e fermă, nu se simte ca un burete.”<cite>Amy F. · <span>★★★★☆</span></cite></blockquote>
+      <a class="btn-sm js-cta" href="#">Vezi oferta de azi →</a>
+    </div>
+  </article>
+  <article class="block">
+    <div class="ph sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span class="n">POZA 4</span><span class="d">Pernuța NightLegs lângă buretele unei benzi obișnuite, apăsate cu degetul</span><span class="r">pătrată, 1:1</span></div>
+    <div>
+      <h2>Motivul 3. Pernuța împinge înapoi, nu se turtește</h2>
+      <p>Benzile obișnuite pentru arc au un burete moale. Îl apeși și se strânge. Pernuța NightLegs e fermă: când o apeși, împinge înapoi.</p><p>În SUA există un dispozitiv pe același principiu. Se dă pe rețetă și costă peste 200 de dolari.</p><blockquote class="quote">„Mă gândeam să iau dispozitivul de 249 de dolari. Am încercat întâi asta. Acum avem câte o pereche fiecare, eu și soțul.”<cite>Eleanor Y. · <span>★★★★★</span></cite></blockquote>
+      <a class="btn-sm js-cta" href="#">Vezi oferta de azi →</a>
+    </div>
+  </article>
+  <article class="block">
+    <div class="ph sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span class="n">POZA 5</span><span class="d">Banda pusă pe picior, în pat, cu degetele și călcâiul libere</span><span class="r">pătrată, 1:1</span></div>
+    <div>
+      <h2>Motivul 4. O pui în 10 secunde pe fiecare picior</h2>
+      <ol class="steps"><li>Pui pernuța sub arcul tălpii și treci banda peste picior.</li><li>Strângi până simți o apăsare fermă, fără furnicături.</li><li>Stingi lumina.</li></ol><p>Prima noapte e o senzație nouă. Cei mai mulți își găsesc strânsoarea potrivită în a doua sau a treia noapte.</p><blockquote class="quote">„Am 58 de ani. La 2 noaptea dădeam ture prin bucătărie. În a treia noapte am nimerit strânsoarea și am rămas în pat.”<cite>Pat O. · <span>★★★★★</span></cite></blockquote>
+      <a class="btn-sm js-cta" href="#">Vezi oferta de azi →</a>
+    </div>
+  </article>
+  <article class="block">
+    <div class="ph sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span class="n">POZA 6</span><span class="d">Cuplu care doarme liniștit, dimineața, lumină caldă</span><span class="r">pătrată, 1:1</span></div>
+    <div>
+      <h2>Motivul 5. O încerci acasă și plătești la curier</h2>
+      <p>Comanzi online, plătești când primești coletul și ai 14 zile să vezi dacă ți se potrivește. Dacă nu, ne scrii și o returnezi.</p><p>Mulți o iau la pereche dublă: una pentru ei și una pentru partenerul care se trezește și el.</p><blockquote class="quote">„20 de ani m-am plimbat pe hol la 2 noaptea. În a treia noapte cu NightLegs am dormit iar lângă soțul meu, nu în camera de oaspeți.”<cite>Linda S., 61 de ani · <span>★★★★★</span></cite></blockquote>
+      <a class="btn-sm js-cta" href="#">Vezi oferta de azi →</a>
+    </div>
+  </article>
+</main>
+
+<section class="final wrap">
+  <div class="stock">
+    <div class="h">Oferta de azi se încheie în</div>
+    <div class="timer js-timer">
+      <div class="u"><b data-h>04</b><small>Ore</small></div><span class="sep">:</span>
+      <div class="u"><b data-m>59</b><small>Min</small></div><span class="sep">:</span>
+      <div class="u"><b data-s>59</b><small>Sec</small></div>
+    </div>
+  </div>
+  <div class="offer-line">2 perechi: 229 lei în loc de 298 lei</div>
+  <p class="offer-sub">O pereche costă 149 lei. Plătești la curier, când primești coletul.</p>
+  <a class="btn-lg js-cta" href="#">Vezi oferta de azi →</a>
+  <div class="guar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Retur în 14 zile, dacă nu ți se potrivește</div>
+</section>
+
+<section class="product">
+  <div class="wrap">
+    <h2>Apăsare fermă pe talpă <span>toată noaptea</span></h2>
+    <div class="box">
+      <div class="ph sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span class="n">POZA 8</span><span class="d">Perechea NightLegs, pe fundal deschis, cu pernuța vizibilă</span><span class="r">pătrată, 1:1</span></div>
+      <a class="ribbon js-cta" href="#">2 perechi: 229 lei<small>Plata la livrare</small></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap">
+  <div class="name">Ghidul Somnului</div>
+  <p>Material publicitar. NightLegs este un produs de confort, nu un dispozitiv medical. Nu tratează și nu vindecă nicio afecțiune. Rezultatele diferă de la o persoană la alta.</p>
+  <p>Recenziile citate sunt ale clienților NightLegs din SUA, traduse în română. Dacă ai simptome care nu trec, mergi la medic.</p>
+  <div class="copy">© 2026 Ghidul Somnului</div>
+</div></footer>
+
+<script>
+{
+  /* Linkul paginii de produs: se aplică tuturor butoanelor */
+  const PRODUCT_URL = "#";
+  document.querySelectorAll('.js-cta').forEach(a => { a.href = PRODUCT_URL; });
+
+  /* Cronometru: pornește de la 4:59:59 la fiecare vizită */
+  const SPAN = (4 * 3600 + 59 * 60 + 59) * 1000;
+  let end = Date.now() + SPAN;
+  const pad = n => String(n).padStart(2, '0');
+  const timers = document.querySelectorAll('.js-timer');
+  const tick = () => {
+    let t = Math.floor((end - Date.now()) / 1000);
+    if (t <= 0) { end = Date.now() + SPAN; t = SPAN / 1000; }
+    timers.forEach(el => {
+      el.querySelector('[data-h]').textContent = pad(Math.floor(t / 3600));
+      el.querySelector('[data-m]').textContent = pad(Math.floor(t % 3600 / 60));
+      el.querySelector('[data-s]').textContent = pad(t % 60);
+    });
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>
